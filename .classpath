@@ -26,5 +26,7 @@
 	<classpathentry kind="lib" path="build/web/WEB-INF/lib/osgi-resource-locator-1.0.1.jar"/>
 	<classpathentry kind="lib" path="build/web/WEB-INF/lib/persistence-api-1.0.jar"/>
 	<classpathentry kind="lib" path="build/web/WEB-INF/lib/validation-api-1.1.0.Final.jar"/>
+	<classpathentry kind="lib" path="build/web/WEB-INF/lib/javax.mail-api-1.6.2.jar"/>
+	<classpathentry kind="lib" path="build/web/WEB-INF/lib/javax.mail-1.6.2.jar"/>
 	<classpathentry kind="output" path="build/web/WEB-INF/classes"/>
 </classpath>

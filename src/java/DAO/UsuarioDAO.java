@@ -73,4 +73,49 @@ public class UsuarioDAO {
         return lista;
     }
 
+    public Usuario buscarUsuarioPorId(int idUsuario) {
+        Usuario u = null;
+        String sql = "SELECT * FROM usuarios WHERE id_usuario = ?";
+        try (Connection cn = ConnectionDB.getConexion()) {
+            PreparedStatement ps = cn.prepareStatement(sql);
+            ps.setInt(1, idUsuario);
+            ResultSet rs = ps.executeQuery();
+            if (rs.next()) {
+                u = new Usuario();
+                u.setId_usuario(rs.getInt("id_usuario"));
+                u.setCodigo(rs.getString("codigo"));
+                u.setNombre(rs.getString("nombre"));
+                u.setEmail(rs.getString("email"));
+                u.setId_rol(rs.getInt("id_rol"));
+                u.setEstado(rs.getBoolean("estado"));
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return u;
+    }
+
+    public Usuario buscarApoderadoPorAlumno(int idAlumno) {
+        Usuario apoderado = null;
+        String sql = "SELECT u.* FROM usuarios u "
+                + "INNER JOIN alumnos a ON u.id_usuario = a.id_apoderado "
+                + "WHERE a.id_alumno = ?";
+        try (Connection cn = ConnectionDB.getConexion()) {
+            PreparedStatement ps = cn.prepareStatement(sql);
+            ps.setInt(1, idAlumno);
+            ResultSet rs = ps.executeQuery();
+            if (rs.next()) {
+                apoderado = new Usuario();
+                apoderado.setId_usuario(rs.getInt("id_usuario"));
+                apoderado.setCodigo(rs.getString("codigo"));
+                apoderado.setNombre(rs.getString("nombre"));
+                apoderado.setEmail(rs.getString("email"));
+                apoderado.setId_rol(rs.getInt("id_rol"));
+                apoderado.setEstado(rs.getBoolean("estado"));
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return apoderado;
+    }
 }

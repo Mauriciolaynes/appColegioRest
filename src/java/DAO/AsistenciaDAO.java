@@ -3,17 +3,20 @@ package DAO;
 import Model.Asistencia;
 import DBase.ConnectionDB;
 import java.sql.*;
+import java.util.ArrayList;
+import java.util.List;
 
 public class AsistenciaDAO {
 
     public boolean guardar(Asistencia a) {
-        String sql = "INSERT INTO asistencias (id_clase, id_alumno, asistio, observacion) VALUES (?, ?, ?, ?)";
+        String sql = "INSERT INTO asistencias (id_clase, id_alumno, fecha, tipo, observacion) VALUES (?, ?, ?, ?, ?)";
         try (Connection cn = ConnectionDB.getConexion()) {
             PreparedStatement ps = cn.prepareStatement(sql);
             ps.setInt(1, a.getId_clase());
             ps.setInt(2, a.getId_alumno());
-            ps.setBoolean(3, a.isAsistio());
-            ps.setString(4, a.getObservacion());
+            ps.setDate(3, a.getFecha());
+            ps.setString(4, a.getTipo());
+            ps.setString(5, a.getObservacion());
             return ps.executeUpdate() > 0;
         } catch (Exception e) {
             e.printStackTrace();
@@ -22,13 +25,12 @@ public class AsistenciaDAO {
     }
 
     public boolean editar(Asistencia a) {
-        String sql = "UPDATE asistencias SET asistio = ?, observacion = ? WHERE id_clase = ? AND id_alumno = ?";
+        String sql = "UPDATE asistencias SET tipo = ?, observacion = ? WHERE id_asistencia = ?";
         try (Connection cn = ConnectionDB.getConexion()) {
             PreparedStatement ps = cn.prepareStatement(sql);
-            ps.setBoolean(1, a.isAsistio());
+            ps.setString(1, a.getTipo());
             ps.setString(2, a.getObservacion());
-            ps.setInt(3, a.getId_clase());
-            ps.setInt(4, a.getId_alumno());
+            ps.setInt(3, a.getId_asistencia());
             return ps.executeUpdate() > 0;
         } catch (Exception e) {
             e.printStackTrace();
@@ -36,19 +38,20 @@ public class AsistenciaDAO {
         }
     }
 
-    public Asistencia buscar(int idClase, int idAlumno) {
+    public Asistencia buscar(int idAsistencia) {
         Asistencia a = null;
-        String sql = "SELECT * FROM asistencias WHERE id_clase = ? AND id_alumno = ?";
+        String sql = "SELECT * FROM asistencias WHERE id_asistencia = ?";
         try (Connection cn = ConnectionDB.getConexion()) {
             PreparedStatement ps = cn.prepareStatement(sql);
-            ps.setInt(1, idClase);
-            ps.setInt(2, idAlumno);
+            ps.setInt(1, idAsistencia);
             ResultSet rs = ps.executeQuery();
             if (rs.next()) {
                 a = new Asistencia();
+                a.setId_asistencia(rs.getInt("id_asistencia"));
                 a.setId_clase(rs.getInt("id_clase"));
                 a.setId_alumno(rs.getInt("id_alumno"));
-                a.setAsistio(rs.getBoolean("asistio"));
+                a.setFecha(rs.getDate("fecha"));
+                a.setTipo(rs.getString("tipo"));
                 a.setObservacion(rs.getString("observacion"));
             }
         } catch (Exception e) {
@@ -57,16 +60,41 @@ public class AsistenciaDAO {
         return a;
     }
 
-    public boolean eliminar(int idClase, int idAlumno) {
-        String sql = "DELETE FROM asistencias WHERE id_clase = ? AND id_alumno = ?";
+    public boolean eliminar(int idAsistencia) {
+        String sql = "DELETE FROM asistencias WHERE id_asistencia = ?";
         try (Connection cn = ConnectionDB.getConexion()) {
             PreparedStatement ps = cn.prepareStatement(sql);
-            ps.setInt(1, idClase);
-            ps.setInt(2, idAlumno);
+            ps.setInt(1, idAsistencia);
             return ps.executeUpdate() > 0;
         } catch (Exception e) {
             e.printStackTrace();
             return false;
         }
     }
+
+    public List<Asistencia> listarPorClase(int idClase) {
+        List<Asistencia> lista = new ArrayList<>();
+        String sql = "SELECT * FROM asistencias WHERE id_clase = ? ORDER BY fecha";
+        try (Connection cn = ConnectionDB.getConexion()) {
+            PreparedStatement ps = cn.prepareStatement(sql);
+            ps.setInt(1, idClase);
+            ResultSet rs = ps.executeQuery();
+            while (rs.next()) {
+                Asistencia a = new Asistencia();
+                a.setId_asistencia(rs.getInt("id_asistencia"));
+                a.setId_clase(rs.getInt("id_clase"));
+                a.setId_alumno(rs.getInt("id_alumno"));
+                a.setFecha(rs.getDate("fecha"));
+                a.setTipo(rs.getString("tipo"));
+                a.setObservacion(rs.getString("observacion"));
+                lista.add(a);
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return lista;
+        
+    }
+    
+    
 }
