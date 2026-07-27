@@ -3,40 +3,36 @@ package Rest;
 import DAO.UsuarioDAO;
 import Model.Usuario;
 import java.util.List;
-import javax.ws.rs.*;
-import javax.ws.rs.core.MediaType;
+import java.util.Collections;
+import org.springframework.http.ResponseEntity;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.*;
 
-@Path("usuarios")
+@RestController
+@RequestMapping("/api/usuarios")
 public class UsuarioRest {
 
     UsuarioDAO dao = new UsuarioDAO();
 
-    @GET
-    @Produces(MediaType.APPLICATION_JSON)
+    @GetMapping
     public List<Usuario> getUsuarios() {
         return dao.listar();
     }
 
-    @GET
-    @Path("/curso/{id}")
-    @Produces(MediaType.APPLICATION_JSON)
-    public List<Usuario> getAlumnosPorCurso(@PathParam("id") int id) {
+    @GetMapping("/grado/{id}")
+    public List<Usuario> getAlumnosPorGrado(@PathVariable("id") int id) {
         return dao.listarAlumnosPorCurso(id);
     }
 
-    @POST
-    @Path("/login")
-    @Consumes(MediaType.APPLICATION_JSON)
-    @Produces(MediaType.APPLICATION_JSON)
-    public javax.ws.rs.core.Response login(Usuario credenciales) {
+    @PostMapping("/login")
+    public ResponseEntity<?> login(@RequestBody Usuario credenciales) {
         Usuario user = dao.login(credenciales.getCodigo(), credenciales.getPassword());
 
         if (user != null) {
-            return javax.ws.rs.core.Response.ok(user).build();
+            return ResponseEntity.ok(user);
         } else {
-            return javax.ws.rs.core.Response.status(javax.ws.rs.core.Response.Status.UNAUTHORIZED)
-                    .entity("{\"error\":\"Usuario o contraseña incorrectos\"}")
-                    .build();
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
+                    .body(Collections.singletonMap("error", "Usuario o contraseña incorrectos"));
         }
     }
 }

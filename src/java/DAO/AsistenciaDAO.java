@@ -24,6 +24,27 @@ public class AsistenciaDAO {
         }
     }
 
+    /**
+     * Verifica si ya existe una asistencia para el mismo alumno, clase y fecha.
+     * Permite detectar duplicados antes de intentar insertar.
+     */
+    public boolean existeAsistencia(int idClase, int idAlumno, java.sql.Date fecha) {
+        String sql = "SELECT COUNT(*) FROM asistencias WHERE id_clase = ? AND id_alumno = ? AND fecha = ?";
+        try (Connection cn = ConnectionDB.getConexion()) {
+            PreparedStatement ps = cn.prepareStatement(sql);
+            ps.setInt(1, idClase);
+            ps.setInt(2, idAlumno);
+            ps.setDate(3, fecha);
+            java.sql.ResultSet rs = ps.executeQuery();
+            if (rs.next()) {
+                return rs.getInt(1) > 0;
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return false;
+    }
+
     public boolean editar(Asistencia a) {
         String sql = "UPDATE asistencias SET tipo = ?, observacion = ? WHERE id_asistencia = ?";
         try (Connection cn = ConnectionDB.getConexion()) {

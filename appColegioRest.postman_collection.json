@@ -1,178 +1,15 @@
 {
   "info": {
     "name": "appColegioRest API",
-    "description": "Colección Postman generada a partir del proyecto appColegioRest",
+    "description": "Colección Postman actualizada — Spring Boot 2.7.5 en http://localhost:8080/api",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "item": [
     {
-      "name": "Asistencias",
-      "item": [
-        {
-          "name": "Registrar asistencia",
-          "request": {
-            "method": "POST",
-            "header": [
-              { "key": "Content-Type", "value": "application/json" }
-            ],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"id_clase\": 1,\n  \"id_alumno\": 3,\n  \"fecha\": \"2026-05-12\",\n  \"tipo\": \"ASISTIO\",\n  \"observacion\": \"Puntual\"\n}"
-            },
-            "url": {
-              "raw": "{{baseUrl}}/asistencias",
-              "host": ["{{baseUrl}}"],
-              "path": ["asistencias"]
-            }
-          }
-        },
-        {
-          "name": "Actualizar asistencia",
-          "request": {
-            "method": "PUT",
-            "header": [
-              { "key": "Content-Type", "value": "application/json" }
-            ],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"id_asistencia\": 10,\n  \"tipo\": \"TARDE\",\n  \"observacion\": \"Llegó tarde 15 min\"\n}"
-            },
-            "url": {
-              "raw": "{{baseUrl}}/asistencias",
-              "host": ["{{baseUrl}}"],
-              "path": ["asistencias"]
-            }
-          }
-        },
-        {
-          "name": "Obtener asistencia por id",
-          "request": {
-            "method": "GET",
-            "url": {
-              "raw": "{{baseUrl}}/asistencias/:id",
-              "host": ["{{baseUrl}}"],
-              "path": ["asistencias", ":id"],
-              "variable": [
-                { "key": "id", "value": "10" }
-              ]
-            }
-          }
-        },
-        {
-          "name": "Eliminar asistencia",
-          "request": {
-            "method": "DELETE",
-            "url": {
-              "raw": "{{baseUrl}}/asistencias/:id",
-              "host": ["{{baseUrl}}"],
-              "path": ["asistencias", ":id"],
-              "variable": [
-                { "key": "id", "value": "10" }
-              ]
-            }
-          }
-        },
-        {
-          "name": "Listar asistencias por clase",
-          "request": {
-            "method": "GET",
-            "url": {
-              "raw": "{{baseUrl}}/asistencias/clase/:idClase",
-              "host": ["{{baseUrl}}"],
-              "path": ["asistencias", "clase", ":idClase"],
-              "variable": [
-                { "key": "idClase", "value": "1" }
-              ]
-            }
-          }
-        }
-      ]
-    },
-    {
-      "name": "Notas",
-      "item": [
-        {
-          "name": "Guardar nota",
-          "request": {
-            "method": "POST",
-            "header": [
-              { "key": "Content-Type", "value": "application/json" }
-            ],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"id_alumno\": 3,\n  \"id_curso\": 2,\n  \"calificacion\": 15.5,\n  \"unidad\": 1\n}"
-            },
-            "url": {
-              "raw": "{{baseUrl}}/notas",
-              "host": ["{{baseUrl}}"],
-              "path": ["notas"]
-            }
-          }
-        },
-        {
-          "name": "Editar nota",
-          "request": {
-            "method": "PUT",
-            "header": [
-              { "key": "Content-Type", "value": "application/json" }
-            ],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"id_nota\": 5,\n  \"id_alumno\": 3,\n  \"id_curso\": 2,\n  \"calificacion\": 16.0,\n  \"unidad\": 1\n}"
-            },
-            "url": {
-              "raw": "{{baseUrl}}/notas",
-              "host": ["{{baseUrl}}"],
-              "path": ["notas"]
-            }
-          }
-        },
-        {
-          "name": "Obtener nota por id",
-          "request": {
-            "method": "GET",
-            "url": {
-              "raw": "{{baseUrl}}/notas/:id",
-              "host": ["{{baseUrl}}"],
-              "path": ["notas", ":id"],
-              "variable": [
-                { "key": "id", "value": "5" }
-              ]
-            }
-          }
-        },
-        {
-          "name": "Eliminar nota",
-          "request": {
-            "method": "DELETE",
-            "url": {
-              "raw": "{{baseUrl}}/notas/:id",
-              "host": ["{{baseUrl}}"],
-              "path": ["notas", ":id"],
-              "variable": [
-                { "key": "id", "value": "5" }
-              ]
-            }
-          }
-        },
-        {
-          "name": "Listar todas las notas",
-          "request": {
-            "method": "GET",
-            "url": {
-              "raw": "{{baseUrl}}/notas",
-              "host": ["{{baseUrl}}"],
-              "path": ["notas"]
-            }
-          }
-        }
-      ]
-    },
-    {
       "name": "Usuarios",
       "item": [
         {
-          "name": "Listar usuarios",
+          "name": "Listar todos los usuarios",
           "request": {
             "method": "GET",
             "url": {
@@ -191,13 +28,13 @@
               "host": ["{{baseUrl}}"],
               "path": ["usuarios", "curso", ":id"],
               "variable": [
-                { "key": "id", "value": "1" }
+                { "key": "id", "value": "1", "description": "ID del curso" }
               ]
             }
           }
         },
         {
-          "name": "Login usuario",
+          "name": "Login usuario (profesor)",
           "request": {
             "method": "POST",
             "header": [
@@ -205,7 +42,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"codigo\": \"PROF1\",\n  \"password\": \"1234\"\n}"
+              "raw": "{\n  \"codigo\": \"P001\",\n  \"password\": \"1234\"\n}"
             },
             "url": {
               "raw": "{{baseUrl}}/usuarios/login",
@@ -228,8 +65,174 @@
               "host": ["{{baseUrl}}"],
               "path": ["cursos", "profesor", ":id"],
               "variable": [
+                { "key": "id", "value": "1", "description": "ID del profesor" }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Asistencias",
+      "item": [
+        {
+          "name": "Registrar asistencia",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id_clase\": 1,\n  \"id_alumno\": 3,\n  \"fecha\": \"2026-05-18\",\n  \"tipo\": \"ASISTIO\",\n  \"observacion\": \"Puntual\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/asistencias",
+              "host": ["{{baseUrl}}"],
+              "path": ["asistencias"]
+            }
+          }
+        },
+        {
+          "name": "Actualizar asistencia",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"tipo\": \"TARDE\",\n  \"observacion\": \"Llegó 15 minutos tarde\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/asistencias/:id",
+              "host": ["{{baseUrl}}"],
+              "path": ["asistencias", ":id"],
+              "variable": [
+                { "key": "id", "value": "1", "description": "ID de la asistencia a editar" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Obtener asistencia por ID",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/asistencias/:id",
+              "host": ["{{baseUrl}}"],
+              "path": ["asistencias", ":id"],
+              "variable": [
                 { "key": "id", "value": "1" }
               ]
+            }
+          }
+        },
+        {
+          "name": "Eliminar asistencia",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "{{baseUrl}}/asistencias/:id",
+              "host": ["{{baseUrl}}"],
+              "path": ["asistencias", ":id"],
+              "variable": [
+                { "key": "id", "value": "1" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Listar asistencias por clase",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/asistencias/clase/:idClase",
+              "host": ["{{baseUrl}}"],
+              "path": ["asistencias", "clase", ":idClase"],
+              "variable": [
+                { "key": "idClase", "value": "1", "description": "ID de la clase" }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Notas",
+      "item": [
+        {
+          "name": "Guardar nota",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id_alumno\": 3,\n  \"id_curso\": 1,\n  \"calificacion\": 15.5,\n  \"unidad\": 1\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/notas",
+              "host": ["{{baseUrl}}"],
+              "path": ["notas"]
+            }
+          }
+        },
+        {
+          "name": "Editar nota",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id_nota\": 1,\n  \"id_alumno\": 3,\n  \"id_curso\": 1,\n  \"calificacion\": 17.0,\n  \"unidad\": 1\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/notas",
+              "host": ["{{baseUrl}}"],
+              "path": ["notas"]
+            }
+          }
+        },
+        {
+          "name": "Obtener nota por ID",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/notas/:id",
+              "host": ["{{baseUrl}}"],
+              "path": ["notas", ":id"],
+              "variable": [
+                { "key": "id", "value": "1" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Eliminar nota",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "{{baseUrl}}/notas/:id",
+              "host": ["{{baseUrl}}"],
+              "path": ["notas", ":id"],
+              "variable": [
+                { "key": "id", "value": "1" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Listar todas las notas",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/notas",
+              "host": ["{{baseUrl}}"],
+              "path": ["notas"]
             }
           }
         }
@@ -239,7 +242,7 @@
       "name": "Justificaciones",
       "item": [
         {
-          "name": "Enviar justificación",
+          "name": "Solicitar justificación (apoderado)",
           "request": {
             "method": "POST",
             "header": [
@@ -247,7 +250,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"id_asistencia\": 10,\n  \"motivo\": \"Enfermedad\",\n  \"estado\": \"PENDIENTE\",\n  \"respuesta_profesor\": \"\"\n}"
+              "raw": "{\n  \"id_asistencia\": 1,\n  \"motivo\": \"Enfermedad con certificado médico\"\n}"
             },
             "url": {
               "raw": "{{baseUrl}}/justificaciones",
@@ -257,7 +260,7 @@
           }
         },
         {
-          "name": "Responder justificación",
+          "name": "Responder justificación — APROBAR (profesor)",
           "request": {
             "method": "PUT",
             "header": [
@@ -265,7 +268,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"id_justificacion\": 2,\n  \"id_asistencia\": 10,\n  \"motivo\": \"Enfermedad\",\n  \"estado\": \"APROBADO\",\n  \"respuesta_profesor\": \"Autorizado\"\n}"
+              "raw": "{\n  \"id_justificacion\": 1,\n  \"estado\": \"APROBADA\",\n  \"respuesta_profesor\": \"Se acepta la justificación con el documento adjunto\"\n}"
             },
             "url": {
               "raw": "{{baseUrl}}/justificaciones",
@@ -275,7 +278,25 @@
           }
         },
         {
-          "name": "Listar justificaciones",
+          "name": "Responder justificación — RECHAZAR (profesor)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id_justificacion\": 1,\n  \"estado\": \"RECHAZADA\",\n  \"respuesta_profesor\": \"No se presentó documentación válida\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/justificaciones",
+              "host": ["{{baseUrl}}"],
+              "path": ["justificaciones"]
+            }
+          }
+        },
+        {
+          "name": "Listar todas las justificaciones",
           "request": {
             "method": "GET",
             "url": {
@@ -291,7 +312,8 @@
   "variable": [
     {
       "key": "baseUrl",
-      "value": "http://localhost:8080/appColegioRest/api"
+      "value": "http://localhost:8080/api",
+      "description": "URL base de la API. Para dispositivo físico cambia localhost por la IP de tu PC (ej: http://192.168.1.X:8080/api)"
     }
   ]
 }

@@ -4,54 +4,53 @@ import DAO.NotaDAO;
 import DAO.UsuarioDAO;
 import Model.Nota;
 import Model.Usuario;
-import Util.EmailService;
-import java.util.List; 
-import javax.ws.rs.*;
-import javax.ws.rs.core.MediaType;
+import Service.EmailService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
 
-@Path("notas")
+import java.util.List; 
+import java.util.Collections;
+
+@RestController
+@RequestMapping("/api/notas")
 public class NotaRest {
     NotaDAO dao = new NotaDAO();
     UsuarioDAO usuarioDao = new UsuarioDAO();
 
-    @POST 
-    @Consumes(MediaType.APPLICATION_JSON)
-    @Produces(MediaType.APPLICATION_JSON)
-    public String guardar(Nota n) {
+    @Autowired
+    private EmailService emailService;
+
+    @PostMapping
+    public ResponseEntity<?> guardar(@RequestBody Nota n) {
         boolean guardado = dao.guardar(n);
         if (guardado) {
             enviarNotificacionNota(n, "Nueva nota registrada");
         }
-        return guardado ? "{\"res\":\"Nota Guardada\"}" : "{\"res\":\"Error al guardar\"}";
+        return guardado ? ResponseEntity.ok(Collections.singletonMap("res", "Nota Guardada")) : ResponseEntity.status(500).body(Collections.singletonMap("res", "Error al guardar"));
     }
 
-    @PUT
-    @Consumes(MediaType.APPLICATION_JSON)
-    @Produces(MediaType.APPLICATION_JSON)
-    public String editar(Nota n) {
+    @PutMapping
+    public ResponseEntity<?> editar(@RequestBody Nota n) {
         boolean editado = dao.editar(n);
         if (editado) {
             enviarNotificacionNota(n, "Nota actualizada");
         }
-        return editado ? "{\"res\":\"Nota Actualizada\"}" : "{\"res\":\"Error al editar\"}";
+        return editado ? ResponseEntity.ok(Collections.singletonMap("res", "Nota Actualizada")) : ResponseEntity.status(500).body(Collections.singletonMap("res", "Error al editar"));
     }
 
-    @DELETE
-    @Path("/{id}")
-    @Produces(MediaType.APPLICATION_JSON)
-    public String eliminar(@PathParam("id") int id) {
+    @DeleteMapping("/{id}")
+    public ResponseEntity<?> eliminar(@PathVariable("id") int id) {
         Nota nota = dao.buscar(id);
         boolean eliminado = dao.eliminar(id);
         if (eliminado && nota != null) {
             enviarNotificacionNota(nota, "Nota eliminada");
         }
-        return eliminado ? "{\"res\":\"Eliminada\"}" : "{\"res\":\"Error\"}";
+        return eliminado ? ResponseEntity.ok(Collections.singletonMap("res", "Eliminada")) : ResponseEntity.status(500).body(Collections.singletonMap("res", "Error"));
     }
 
-    @GET
-    @Path("/{id}")
-    @Produces(MediaType.APPLICATION_JSON)
-    public Nota visualizar(@PathParam("id") int id) {
+    @GetMapping("/{id}")
+    public Nota visualizar(@PathVariable("id") int id) {
         return dao.buscar(id);
     }
 
@@ -89,10 +88,10 @@ public class NotaRest {
                 + "</div>"
                 + "</div></body></html>";
 
-        EmailService.enviar(apoderado.getEmail(), asunto, cuerpo);
+        emailService.enviar(apoderado.getEmail(), asunto, cuerpo);
     }
-    @GET
-    @Produces(MediaType.APPLICATION_JSON)
+
+    @GetMapping
     public List<Nota> listarTodas() {
         return dao.listarTodos();
     }

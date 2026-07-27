@@ -22,7 +22,6 @@ public class JustificacionDAO {
     }
 
     public boolean procesar(Justificacion j) {
-        // SQL corregido: usa columna 'tipo' y 'id_asistencia'
         String sqlJustificacion = "UPDATE justificaciones SET estado = ?, respuesta_profesor = ? WHERE id_justificacion = ?";
         String sqlAsistencia = "UPDATE asistencias SET tipo = 'ASISTIO', observacion = 'Falta justificada' WHERE id_asistencia = (SELECT id_asistencia FROM justificaciones WHERE id_justificacion = ?)";
 

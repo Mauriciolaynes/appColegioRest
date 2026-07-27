@@ -1,0 +1,24 @@
+{
+    "configurations": [
+        {
+            "type": "java",
+            "name": "Spring Boot-ConnectionTest<appColegioRest>",
+            "request": "launch",
+            "cwd": "${workspaceFolder}",
+            "mainClass": "DBase.ConnectionTest",
+            "projectName": "appColegioRest",
+            "args": "",
+            "envFile": "${workspaceFolder}/.env"
+        },
+        {
+            "type": "java",
+            "name": "Spring Boot-AppColegioRestApplication<appColegioRest>",
+            "request": "launch",
+            "cwd": "${workspaceFolder}",
+            "mainClass": "AppColegioRestApplication",
+            "projectName": "appColegioRest",
+            "args": "",
+            "envFile": "${workspaceFolder}/.env"
+        }
+    ]
+}

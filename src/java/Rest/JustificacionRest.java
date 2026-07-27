@@ -6,22 +6,27 @@ import DAO.UsuarioDAO;
 import Model.Justificacion;
 import Model.Asistencia;
 import Model.Usuario;
-import Util.EmailService;
-import java.util.List;
-import javax.ws.rs.*;
-import javax.ws.rs.core.MediaType;
+import Service.EmailService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
 
-@Path("justificaciones")
+import java.util.List;
+import java.util.Collections;
+
+@RestController
+@RequestMapping("/api/justificaciones")
 public class JustificacionRest {
 
     JustificacionDAO dao = new JustificacionDAO();
     AsistenciaDAO asistenciaDao = new AsistenciaDAO();
     UsuarioDAO usuarioDao = new UsuarioDAO();
 
-    @PUT
-    @Consumes(MediaType.APPLICATION_JSON)
-    @Produces(MediaType.APPLICATION_JSON)
-    public String responder(Justificacion j) {
+    @Autowired
+    private EmailService emailService;
+
+    @PutMapping
+    public ResponseEntity<?> responder(@RequestBody Justificacion j) {
         // 1. Procesamos el cambio de estado en la base de datos
         boolean procesado = dao.procesar(j);
 
@@ -36,28 +41,25 @@ public class JustificacionRest {
                 completa.setRespuesta_profesor(j.getRespuesta_profesor());
 
                 // 3. Identificamos la acción para el asunto del correo
-                String accion = "ACEPTADA".equalsIgnoreCase(j.getEstado()) ? "Justificación aceptada" : "Justificación rechazada";
+                String accion = "APROBADA".equalsIgnoreCase(j.getEstado()) ? "Justificación aprobada" : "Justificación rechazada";
 
                 // 4. Enviamos la notificación con el objeto completo
                 enviarNotificacionJustificacion(completa, accion);
             }
         }
-        return procesado ? "{\"res\":\"Estado actualizado correctamente\"}" : "{\"res\":\"Error al procesar la justificación\"}";
+        return procesado ? ResponseEntity.ok(Collections.singletonMap("res", "Estado actualizado correctamente")) : ResponseEntity.status(500).body(Collections.singletonMap("res", "Error al procesar la justificación"));
     }
 
-    @POST
-    @Consumes(MediaType.APPLICATION_JSON)
-    @Produces(MediaType.APPLICATION_JSON)
-    public String solicitar(Justificacion j) {
+    @PostMapping
+    public ResponseEntity<?> solicitar(@RequestBody Justificacion j) {
         boolean enviado = dao.guardar(j);
         if (enviado) {
             enviarNotificacionJustificacion(j, "Nueva justificación enviada");
         }
-        return enviado ? "{\"res\":\"Justificación enviada\"}" : "{\"res\":\"Error al enviar\"}";
+        return enviado ? ResponseEntity.ok(Collections.singletonMap("res", "Justificación enviada")) : ResponseEntity.status(500).body(Collections.singletonMap("res", "Error al enviar"));
     }
 
-    @GET
-    @Produces(MediaType.APPLICATION_JSON)
+    @GetMapping
     public List<Justificacion> listar() {
         return dao.listarTodas();
     }
@@ -102,6 +104,6 @@ public class JustificacionRest {
                 + "</div>"
                 + "</div></body></html>";
 
-        EmailService.enviar(apoderado.getEmail(), asunto, cuerpo);
+        emailService.enviar(apoderado.getEmail(), asunto, cuerpo);
     }
 }
