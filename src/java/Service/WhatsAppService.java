@@ -3,19 +3,26 @@ package Service;
 import com.twilio.Twilio;
 import com.twilio.rest.api.v2010.account.Message;
 import com.twilio.type.PhoneNumber;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
+
+import javax.annotation.PostConstruct;
 
 @Service
 public class WhatsAppService {
 
-    // Credenciales de tu cuenta Twilio
-    public static final String ACCOUNT_SID = "AC10b759e813f06cba99594d39c8071b47";
-    public static final String AUTH_TOKEN = "7adec4ad73b2958c596647d69d566c2b";
-    public static final String TWILIO_WHATSAPP_NUMBER = "whatsapp:+14155238886"; // Este es el predeterminado de Twilio Sandbox
+    @Value("${twilio.account-sid}")
+    private String accountSid;
 
-    public WhatsAppService() {
-        // Inicializamos la librería de Twilio al arrancar el servicio
-        Twilio.init(ACCOUNT_SID, AUTH_TOKEN);
+    @Value("${twilio.auth-token}")
+    private String authToken;
+
+    @Value("${twilio.whatsapp-number}")
+    private String twilioWhatsappNumber;
+
+    @PostConstruct
+    public void init() {
+        Twilio.init(accountSid, authToken);
     }
 
     /**
@@ -36,7 +43,7 @@ public class WhatsAppService {
 
             Message message = Message.creator(
                     new PhoneNumber(toFormateado),
-                    new PhoneNumber(TWILIO_WHATSAPP_NUMBER),
+                    new PhoneNumber(twilioWhatsappNumber),
                     mensaje
             ).create();
 
